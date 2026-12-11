@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Bristol Harbour Cafe</title>
+    <meta name="description" content="Find Bristol Harbour Cafe in Bristol city centre, check our opening hours and send us a message.">
+    <meta name="theme-color" content="#d5c2b2">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header>
+        <a class="brand" href="index.html">Bristol Harbour Cafe</a>
+
+        <nav aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="contact.html" aria-current="page">Contact</a>
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <section class="page-intro">
+            <h1>Contact Us</h1>
+            <p>We would love to hear from you!</p>
+        </section>
+
+        <div class="contact-layout">
+
+            <div class="contact-info">
+
+                <section aria-labelledby="address-heading">
+                    <h2 id="address-heading">Find us</h2>
+                    <address>
+                        Harbour Number 23<br>
+                        Bristol City Centre
+                    </address>
+                </section>
+
+                <section aria-labelledby="hours-heading">
+                    <h2 id="hours-heading">Opening hours</h2>
+
+                    <table class="hours">
+                        <tbody>
+                            <tr data-day="1"><th scope="row">Monday</th><td>9am – 5pm</td></tr>
+                            <tr data-day="2"><th scope="row">Tuesday</th><td>9am – 5pm</td></tr>
+                            <tr data-day="3"><th scope="row">Wednesday</th><td>9am – 5pm</td></tr>
+                            <tr data-day="4"><th scope="row">Thursday</th><td>9am – 5pm</td></tr>
+                            <tr data-day="5"><th scope="row">Friday</th><td>9am – 5pm</td></tr>
+                            <tr data-day="6"><th scope="row">Saturday</th><td>9am – 5pm</td></tr>
+                            <tr data-day="0"><th scope="row">Sunday</th><td>Closed</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+            </div>
+
+            <div class="contact-panel">
+
+                <!-- This form is front-end only: it checks the fields and shows a
+                     confirmation, but does not send the message anywhere. -->
+                <form class="contact-form" id="contact-form">
+
+                    <h2>Send us a message</h2>
+
+                    <label for="visitor-name">Your name</label>
+                    <input
+                        id="visitor-name"
+                        name="name"
+                        type="text"
+                        autocomplete="name"
+                        required>
+
+                    <label for="visitor-email">Your email</label>
+                    <input
+                        id="visitor-email"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        required>
+
+                    <label for="message">Your message</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        required></textarea>
+
+                    <button type="submit">Send message</button>
+
+                </form>
+
+                <div class="form-success" id="form-success" role="status" tabindex="-1" hidden>
+                    <h2>Message sent</h2>
+                    <p>Thanks, <span id="sender-name"></span>! We have your message.</p>
+                    <button type="button" id="send-another">Send another message</button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Bristol Harbour Cafe. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Highlight today's opening hours
+        var today = String(new Date().getDay());
+        var todayRow = document.querySelector('.hours tr[data-day="' + today + '"]');
+        if (todayRow) {
+            todayRow.classList.add('today');
+        }
+
+        // Show a confirmation instead of sending the form anywhere
+        var form = document.getElementById('contact-form');
+        var success = document.getElementById('form-success');
+        var nameInput = document.getElementById('visitor-name');
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            document.getElementById('sender-name').textContent = nameInput.value.trim();
+            form.hidden = true;
+            success.hidden = false;
+            success.focus();
+        });
+
+        document.getElementById('send-another').addEventListener('click', function () {
+            form.reset();
+            success.hidden = true;
+            form.hidden = false;
+            nameInput.focus();
+        });
+    </script>
+
+</body>
+</html>

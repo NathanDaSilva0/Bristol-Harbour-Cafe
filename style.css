@@ -1,0 +1,492 @@
+/* ==========================================================================
+   Bristol Harbour Cafe
+   ========================================================================== */
+
+/* Design tokens */
+
+:root {
+    --bg: #f5f1eb;
+    --surface: #e8ddd3;
+    --card: #fffdf9;
+    --card-border: #e3d6ca;
+    --bar: #d5c2b2;
+    --text: #3d3028;
+    --heading: #694832;
+    --accent: #8e6548;
+    --accent-dark: #694832;
+    --border: #c5b3a5;
+    --dark: #2e231c;
+
+    --font-body: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    --font-display: Georgia, "Times New Roman", serif;
+
+    --radius: 12px;
+    --content-width: 1000px;
+}
+
+/* Base */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-body);
+    color: var(--text);
+    background-color: var(--bg);
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+    line-height: 1.2;
+    color: var(--heading);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--accent-dark);
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Skip link (visible only when focused with the keyboard) */
+
+.skip-link {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 20;
+    padding: 10px 16px;
+    background-color: var(--accent-dark);
+    color: #fff;
+    border-radius: 0 0 8px 8px;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* Header and navigation */
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding: 16px;
+    /* lines the logo and nav up with the page content */
+    padding-inline: max(24px, calc((100% - var(--content-width)) / 2 + 24px));
+    background-color: var(--bar);
+}
+
+.brand {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: bold;
+    color: var(--text);
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 6px 2px;
+    border-bottom: 2px solid transparent;
+}
+
+nav a:hover {
+    color: var(--accent-dark);
+    border-bottom-color: var(--accent-dark);
+}
+
+nav a[aria-current="page"] {
+    border-bottom-color: var(--text);
+}
+
+/* Main content */
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--content-width);
+    padding: 32px 24px;
+    margin: 0 auto;
+}
+
+/* The home page lets the hero run edge to edge */
+
+main.home {
+    max-width: none;
+    padding: 0;
+}
+
+section {
+    margin-bottom: 32px;
+}
+
+section > :first-child {
+    margin-top: 0;
+}
+
+section > :last-child {
+    margin-bottom: 0;
+}
+
+.page-intro h1 {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    margin-bottom: 8px;
+}
+
+.page-intro p {
+    font-size: 1.1rem;
+}
+
+/* Buttons */
+
+.button,
+button {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.button {
+    margin-top: 16px;
+}
+
+.button:hover,
+button:hover {
+    background-color: var(--accent-dark);
+}
+
+/* Home page: hero with the photo as its background */
+
+.hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(400px, 70vh, 640px);
+    margin: 0;
+    overflow: hidden;
+    background-color: var(--dark); /* shows while the photo loads */
+    color: #fff;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 65%; /* keeps the cafe front in view, not the cobbles */
+}
+
+/* darkens the photo so the text is easy to read */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(32, 22, 15, 0.85) 0%,
+        rgba(32, 22, 15, 0.5) 45%,
+        rgba(32, 22, 15, 0.1) 100%
+    );
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 24px 24px 48px;
+}
+
+.hero h1 {
+    max-width: 18ch;
+    margin: 0 0 12px;
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.hero p {
+    max-width: 46ch;
+    margin: 0;
+    font-size: 1.15rem;
+    color: #f5efe8;
+}
+
+.hero :focus-visible {
+    outline-color: #fff;
+}
+
+.button-light {
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+.button-light:hover {
+    background-color: #fff;
+}
+
+/* Home page: info blocks under the hero */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 48px 24px 16px;
+}
+
+.info-grid section {
+    margin: 0;
+    padding-top: 16px;
+    border-top: 3px solid var(--accent);
+}
+
+.info-grid h2 {
+    margin-bottom: 12px;
+}
+
+/* Menu page */
+
+.menu-section h2 {
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--bar);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.menu-card {
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    background-color: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+.menu-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background-color: var(--surface); /* shows while the image loads */
+    border-radius: 8px;
+}
+
+.menu-card h3 {
+    margin: 16px 0 8px;
+}
+
+.menu-card p {
+    margin: 0 0 12px;
+}
+
+.menu-card .price {
+    margin: auto 0 0; /* pushes the price to the bottom so cards line up */
+    font-weight: bold;
+    font-size: 1.15rem;
+    color: var(--accent);
+}
+
+/* Contact page */
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.contact-layout > section {
+    padding-top: 16px;
+    border-top: 3px solid var(--accent);
+}
+
+.details {
+    margin: 0;
+}
+
+.details dt {
+    font-weight: bold;
+}
+
+.details dd {
+    margin: 0 0 16px;
+}
+
+address {
+    font-style: normal;
+}
+
+.contact-form {
+    padding: 24px;
+    background-color: var(--surface);
+    border-radius: var(--radius);
+}
+
+.contact-form h2 {
+    margin-top: 0;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 18px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background-color: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+}
+
+/* Footer */
+
+footer {
+    padding: 20px 12px;
+    background-color: var(--dark);
+    color: var(--surface);
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 800px) {
+    .info-grid,
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 4px;
+        padding: 14px 16px;
+        text-align: center;
+    }
+
+    .brand {
+        font-size: 1.5rem;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 4px 20px;
+    }
+
+    main {
+        padding: 24px 16px;
+    }
+
+    .hero {
+        min-height: clamp(380px, 65vh, 520px);
+    }
+
+    .hero-inner {
+        padding: 24px 16px 32px;
+    }
+
+    .info-grid {
+        padding: 32px 16px 8px;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    .contact-form {
+        padding: 18px;
+    }
+
+    .contact-form button {
+        width: 100%;
+    }
+}
+
+/* Respect users who prefer less motion */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
